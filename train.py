@@ -22,7 +22,7 @@ def load_data(filepath="data/ai4i2020.csv"):
   return X, y
 
 
-def train_model(X_train, y_train, max_depth=2, n_estimators=300):
+def train_model(X_train, y_train, max_depth=None, n_estimators=300):
   model = RandomForestClassifier(
       n_estimators=n_estimators, max_depth=max_depth, random_state=42
   )
@@ -36,7 +36,7 @@ def main():
       X, y, test_size=0.2, stratify=y, random_state=42
   )
 
-  model = train_model(X_train, y_train, max_depth=2, n_estimators=300)
+  model = train_model(X_train, y_train, max_depth=None, n_estimators=300)
   preds = model.predict(X_test)
 
   acc = float(accuracy_score(y_test, preds))
